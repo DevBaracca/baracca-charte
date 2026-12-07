@@ -105,7 +105,7 @@ body {
   font-size: var(--font-size-body);
   line-height: 1.6;
   color: var(--black);
-  background-color: var(--white);
+  background-color: var(--gray-light); /* fond gris commun à tous les sites (comme les pages compte) */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -123,8 +123,28 @@ body:not(.admin-body) {
 .page-main {
   position: relative;
   z-index: 1;
-  background-color: var(--white);
+  background-color: var(--gray-light); /* même fond gris que le body : les boîtes blanches ressortent */
   min-height: calc(100vh - var(--footer-h));
+}
+
+/* Bord inférieur du conteneur principal (.page-main côté site, .admin-main côté
+   back-office) en dents de scie : le pseudo-élément, posé sous le conteneur et
+   découpé au clip-path, recouvre le haut du pied de page fixe révélé en bas de
+   document — le bord n'est plus droit mais fait de segments à angles différents.
+   background-color: inherit -> chaque conteneur garde son propre fond
+   (blanc côté site, gris --gray-light côté back-office). */
+.page-main::after,
+.admin-main::after {
+  content: '';
+  position: absolute;
+  top: calc(100% - 1px); /* chevauche de 1 px : aucun filet de sous-pixel entre le conteneur et les segments */
+  left: 0;
+  width: 100%;
+  height: 45px;
+  background-color: inherit;
+  /* 5 grands segments (~20 % de large chacun), profondeurs très contrastées */
+  clip-path: polygon(0 0, 100% 0, 100% 30%, 79% 85%, 56% 25%, 33% 95%, 11% 45%, 0 70%);
+  pointer-events: none;
 }
 body:not(.admin-body) > .footer {
   position: fixed;
@@ -840,7 +860,7 @@ img, picture, video, canvas, svg {
   min-height: calc(100vh - 140px);
   display: flex;
   align-items: center;
-  background: linear-gradient(135deg, var(--gray-light) 0%, var(--white) 50%, var(--gray-light) 100%);
+  background: transparent; /* fond gris du body en dessous : plus de bande blanche dans le hero */
   overflow: hidden;
 }
 
