@@ -595,6 +595,14 @@ img, picture, video, canvas, svg {
   margin-left: auto;
 }
 
+.footer-soutiens-label {
+  width: 100%;
+  margin: 0 0 calc(var(--spacing-sm) - 10px);
+  text-align: right;
+  color: var(--gray-medium);
+  font-size: var(--font-size-body);
+}
+
 .footer-soutiens a,
 .footer-soutiens span {
   display: flex;
@@ -611,9 +619,9 @@ img, picture, video, canvas, svg {
 
 .footer-soutiens img {
   display: block;
-  height: 32px;
+  height: 41.6px;
   width: auto;
-  max-width: 120px;
+  max-width: 156px;
   object-fit: contain;
 }
 
