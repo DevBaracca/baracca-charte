@@ -619,9 +619,8 @@ img, picture, video, canvas, svg {
 
 .footer-soutiens img {
   display: block;
-  height: 41.6px;
+  height: 40px;
   width: auto;
-  max-width: 156px;
   object-fit: contain;
 }
 
