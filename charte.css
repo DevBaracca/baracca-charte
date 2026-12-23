@@ -1823,7 +1823,7 @@ img, picture, video, canvas, svg {
 /* Desktop */
 @media (max-width: 1280px) {
   .hero {
-    min-height: 90vh;
+    min-height: 0; /* espaces avant/après le titre constants (padding seul), plus de min-height en vh quand l'écran rétrécit */
   }
   
   .hero h1 {
@@ -1842,7 +1842,7 @@ img, picture, video, canvas, svg {
   }
   
   .hero {
-    min-height: 85vh;
+    min-height: 0; /* idem : espaces constants, plus de min-height en vh */
   }
   
   .hero h1 {
@@ -1890,8 +1890,8 @@ img, picture, video, canvas, svg {
   }
   
   .hero {
-    min-height: 100vh;
-    padding: var(--spacing-3xl) 0 var(--spacing-2xl);
+    min-height: 0; /* idem : espaces constants, plus de min-height en vh */
+    padding: calc(var(--spacing-3xl) + 48px) 0 var(--spacing-2xl); /* +48 px en haut : le titre passe sous le header fixe (menu 3 barres) en mobile */
   }
   
   .hero h1 {
@@ -2037,7 +2037,8 @@ img, picture, video, canvas, svg {
   }
   
   .hero {
-    padding: var(--spacing-2xl) 0 var(--spacing-xl);
+    min-height: 0; /* idem : espaces constants, plus de min-height hérité du viewport */
+    padding: calc(var(--spacing-2xl) + 48px) 0 var(--spacing-xl); /* +48 px en haut : le titre passe sous le header fixe en mobile */
   }
   
   .hero h1 {
