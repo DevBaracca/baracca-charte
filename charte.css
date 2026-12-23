@@ -3129,7 +3129,15 @@ img, picture, video, canvas, svg {
   position: relative;
 }
 .password-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--spacing-sm) var(--spacing-md);
   padding-right: 44px;
+  border: 1px solid var(--gray-border);
+  border-radius: var(--border-radius);
+  font: inherit;
+  font-size: var(--font-size-body);
+  background: var(--white);
 }
 .password-toggle {
   position: absolute;
